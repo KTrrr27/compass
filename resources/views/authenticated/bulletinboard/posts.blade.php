@@ -7,7 +7,7 @@
       <p class="text-secondary"><span>{{ $post->user->over_name }}</span><span class="ml-3">{{ $post->user->under_name }}</span>さん</p>
       <p><a class="font-weight-bold text-body" href="{{ route('post.detail', ['id' => $post->id]) }}">{{ $post->post_title }}</a></p>
       @foreach($post->subCategory as $subCategory)
-      <p class="def-text sub-text mb-0">{{ $subCategory->sub_category}}</p>
+      <p class="def-text sub-text mb-0 p-1">{{ $subCategory->sub_category}}</p>
       @endforeach
       <div class="post_bottom_area d-flex icon_item">
         <div class="d-flex post_status">

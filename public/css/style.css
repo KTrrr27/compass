@@ -339,3 +339,7 @@ li {
 .toggle_icon.active svg{
   transform: rotate(180deg);
 }
+
+.post-frame{
+  border: solid 1px #ccc;
+}
