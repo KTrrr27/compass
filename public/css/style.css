@@ -284,3 +284,13 @@ li {
 .subject_inner {
   display: none;
 }
+
+/*追加レイアウト*/
+#ymd-select{
+  border: none;
+  border-bottom: #0F83FF solid 1px ;
+  width: 75%;
+}
+.ymd-se{
+  width: 33%;
+}
