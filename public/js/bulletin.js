@@ -2,6 +2,7 @@ $(function () {
   $('.main_categories').click(function () {
     var category_id = $(this).attr('category_id');
     $('.category_num' + category_id).slideToggle();
+    $(this).find('.toggle_icon').toggleClass('active');
   });
 
   $(document).on('click', '.like_btn', function (e) {

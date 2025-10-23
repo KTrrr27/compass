@@ -109,6 +109,7 @@ li {
 /* 掲示板 */
 .sub_categories {
   display: none;
+  margin: 16px 2rem;
 }
 
 .post_create_area {
@@ -293,4 +294,48 @@ li {
 }
 .ymd-se{
   width: 33%;
+}
+.sub-text{
+  display: inline-block;
+}
+
+.def-text{
+  color: #FFF;
+  border-radius: 10px;
+  background-color: #03AAD2;
+  padding-left: 3px;
+  padding-right: 3px;
+  text-align: center;
+}
+.icon_item{
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+}
+.ser_key{
+  border-radius: 10px 0 0 10px;
+  border: #DEE2E6 solid 2px;
+}
+
+.ser_sub{
+  border-radius: 0 10px 10px 0;
+  border: none;
+}
+
+.l_post{
+  background-color: #E38EAB;
+  margin: 1px;
+}
+.m_post{
+  background-color: #EBBC5D;
+  margin: 1px;
+}
+.border_cate{
+  border-bottom: solid 1px #A0A0A1;
+}
+.toggle_icon svg{
+  transition: 0.2s;
+}
+.toggle_icon.active svg{
+  transform: rotate(180deg);
 }

@@ -25,7 +25,7 @@
                             <path d="M25 3L44 18v27H32V26H18v19H6V18z" />
                             <path d="M37 8h2v4l-2-1.5z" />
                             <path d="M20 28h10v17H20z" />
-                        </svg>トップ
+                        </svg>マイページ
                     </a></p>
                 <p><a href="/logout"><svg class="m-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">
                             <image width="64" height="64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAABEUlEQVR4nO3QMQ7DMAxDUd7ca2/NIh0KdLHiRhZCRv8ApvWAIIqF7ChWA2RHsRogO4rVANlRrHIAuMcGmAf32ADz4B4bYB7cYwPMu8F/Xk8H2IvAoG3D6/95PR1gDwKD0gcv/icdgXoAuQjUBMhDoC5ADgK1Aa4jUB/gGgI9AP5HoA/Afwi8CMD7tYZAP4A1BHoCnEegL8BRjGAOMJ4MEB9vDHDu+KPoJQRR+fij6DUUV3q8GcDYMojiSo83ARhbB1Fc6fHiAKNkEMWVHi8KMEoHUVzp8WIAo3rw05bR9f+M6sFv24bP/2dUD/4E9xgE99gA8+AeG2Ae3GMDzIN7FKsBsqNYDZAdxWqA7ChWA2CtN+urmEienVMcAAAAAElFTkSuQmCC" />
