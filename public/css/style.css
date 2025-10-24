@@ -65,6 +65,19 @@ li {
 .calendar-td {
   min-width: 100px;
 }
+.calendar-td .day {
+  margin-bottom: 10px;
+}
+.calendar .table {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.calendar_table{
+  width: 100%;
+}
+.bg-secondary p:nth-child(2){
+  color: #000;
+}
 
 .day_part {
   color: #494949;
@@ -353,4 +366,9 @@ li {
 
 .post-frame{
   border: solid 1px #ccc;
+}
+.table td, .table th {
+    padding: .75rem;
+    vertical-align: top;
+    border: 1px solid #dee2e6;
 }
