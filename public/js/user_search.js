@@ -6,5 +6,6 @@ $(function () {
 
   $('.subject_edit_btn').click(function () {
     $('.subject_inner').slideToggle();
+    $(this).find('.toggle_icon').toggleClass('active');
   });
 });
