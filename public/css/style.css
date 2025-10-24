@@ -249,10 +249,11 @@ li {
 .reserve_users_area {
   display: flex;
   flex-wrap: wrap;
-  width: 800px;
+  width: 100%;
   margin: 10px auto;
   height: 80vh;
   overflow: scroll;
+  overflow-x: hidden;
   padding: 10px;
   background: #FFF;
   border-radius: 5px;
@@ -272,8 +273,8 @@ li {
 }
 
 .search_conditions_inner {
-  /*display: none;*/
-  background: #FFF;
+  display: none;
+  background: #ECF1F6;
 }
 
 .subject_edit_btn {
