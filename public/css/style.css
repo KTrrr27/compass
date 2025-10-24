@@ -39,6 +39,13 @@ li {
 }
 
 /* スクール予約関連 */
+.day{
+  margin-bottom: 0;
+}
+.day_light{
+  background-color: #fff;
+}
+
 .day-blank {
   background: #D3D3D3;
 }
@@ -65,11 +72,14 @@ li {
 }
 
 .adjust-table {
-  width: 70% !important;
+  width: 90% !important;
 }
 
 .adjust-table td {
   padding: 0 !important;
+}
+.adjust-area{
+  padding-bottom: 10px;
 }
 
 .adjust-area p {
@@ -77,7 +87,7 @@ li {
 }
 
 .adjust-table-btn {
-  width: 70%;
+  width: 90%;
 }
 
 /* モーダル */
