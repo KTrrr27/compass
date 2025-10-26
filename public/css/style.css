@@ -374,3 +374,7 @@ li {
     vertical-align: top;
     border: 1px solid #dee2e6;
 }
+
+.serve_detail:nth-child(2n+1){
+  background-color: #E5F6FA;
+}
