@@ -82,10 +82,12 @@ li {
 .day_part {
   color: #494949;
   font-size: 12px;
+  display: flex;
+  justify-content: space-around;
 }
 
 .adjust-table {
-  width: 90% !important;
+  width: 100% !important;
 }
 
 .adjust-table td {
