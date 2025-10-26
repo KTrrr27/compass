@@ -1,7 +1,7 @@
 <x-sidebar>
   <div class="vh-100 d-flex">
     <div class="w-50 mt-5">
-      <div class="m-3 detail_container">
+      <div class="m-3 detail_container rounded">
         <div class="p-3">
           <div class="detail_inner_head">
             <div>
@@ -51,7 +51,7 @@
     </div>
   </div>
   <div class="w-50 p-3">
-    <div class="comment_container border m-5">
+    <div class="comment_container border m-5 rounded">
       <div class="comment_area p-3">
         @error('comment')
         <div class="text-danger">{{ $message }}</div>

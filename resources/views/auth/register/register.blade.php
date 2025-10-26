@@ -1,7 +1,7 @@
 <x-guest-layout>
   <form action="{{ route('registerPost') }}" method="POST">
-    <div class="w-100 vh-100 d-flex" style="align-items:center; justify-content:center; background-color:#ECF1F6;">
-      <div class="w-25 vh-75 border p-3 bg-white shadow-lg" style="border-radius: 15px;">
+    <div class="w-100 vh-100 d-flex" style="align-items:center; justify-content:center; background-color:#F5F5F5;">
+      <div class="w-25 vh-75 border p-4 bg-white shadow-lg" style="border-radius: 15px;">
         <div class="register_form">
           @error('over_name')
           <div class="text-danger">{{ $message }}</div>
@@ -11,15 +11,15 @@
           @enderror
           <div class="d-flex mt-2" style="justify-content:space-between">
             <div class="" style="width:140px">
-              <label class="d-block m-0" style="font-size:13px">姓</label>
+              <label class="d-block m-0" style="font-size:13px" for="reg1">姓</label>
               <div class="border-bottom border-primary" style="width:140px;">
-                <input type="text" style="width:140px;" class="border-0 over_name" name="over_name">
+                <input type="text" style="width:140px;" class="border-0 over_name" name="over_name" id="reg1">
               </div>
             </div>
             <div class="" style="width:140px">
-              <label class=" d-block m-0" style="font-size:13px">名</label>
+              <label class=" d-block m-0" style="font-size:13px" for="reg2">名</label>
               <div class="border-bottom border-primary" style="width:140px;">
-                <input type="text" style="width:140px;" class="border-0 under_name" name="under_name">
+                <input type="text" style="width:140px;" class="border-0 under_name" name="under_name" id="reg2" >
               </div>
             </div>
           </div>
@@ -31,15 +31,15 @@
           @enderror
           <div class="d-flex mt-2" style="justify-content:space-between">
             <div class="" style="width:140px">
-              <label class="d-block m-0" style="font-size:13px">セイ</label>
+              <label class="d-block m-0" style="font-size:13px" for="reg3">セイ</label>
               <div class="border-bottom border-primary" style="width:140px;">
-                <input type="text" style="width:140px;" class="border-0 over_name_kana" name="over_name_kana">
+                <input type="text" style="width:140px;" class="border-0 over_name_kana" name="over_name_kana" id="reg3">
               </div>
             </div>
             <div class="" style="width:140px">
-              <label class="d-block m-0" style="font-size:13px">メイ</label>
+              <label class="d-block m-0" style="font-size:13px" for="reg4">メイ</label>
               <div class="border-bottom border-primary" style="width:140px;">
-                <input type="text" style="width:140px;" class="border-0 under_name_kana" name="under_name_kana">
+                <input type="text" style="width:140px;" class="border-0 under_name_kana" name="under_name_kana" id="reg4">
               </div>
             </div>
           </div>
@@ -47,9 +47,9 @@
             @error('mail_address')
             <div class="text-danger">{{ $message }}</div>
             @enderror
-            <label class="m-0 d-block" style="font-size:13px">メールアドレス</label>
+            <label class="m-0 d-block" style="font-size:13px" for="reg5">メールアドレス</label>
             <div class="border-bottom border-primary">
-              <input type="mail" class="w-100 border-0 mail_address" name="mail_address">
+              <input type="mail" class="w-100 border-0 mail_address" name="mail_address" id="reg5">
             </div>
           </div>
         </div>
@@ -59,16 +59,16 @@
           @enderror
           <div class="d-flex justify-content-around">
             <div class="d-flex align-content-center">
-              <input type="radio" name="sex" class="sex" value="1">
-              <label class="mb-0 ml-2" style="font-size:13px">男性</label>
+              <input type="radio" name="sex" class="sex" value="1"  id="reg6">
+              <label class="mb-0 ml-2" style="font-size:13px" for="reg6">男性</label>
             </div>
             <div class="d-flex align-content-center">
-              <input type="radio" name="sex" class="sex" value="2">
-              <label class="mb-0 ml-2" style="font-size:13px">女性</label>
+              <input type="radio" name="sex" class="sex" value="2"  id="reg7">
+              <label class="mb-0 ml-2" style="font-size:13px" for="reg7">女性</label>
             </div>
             <div class="d-flex align-content-center">
-              <input type="radio" name="sex" class="sex" value="3">
-              <label class="mb-0 ml-2" style="font-size:13px">その他</label>
+              <input type="radio" name="sex" class="sex" value="3" id="reg8">
+              <label class="mb-0 ml-2" style="font-size:13px" for="reg8">その他</label>
             </div>
           </div>
         </div>
@@ -172,21 +172,23 @@
           <div class="text-danger">{{ $message }}</div>
           @enderror
           <label class="d-block m-0" style="font-size:13px">役職</label>
-          <input type="radio" name="role" class="admin_role role" value="1">
-          <label style="font-size:13px">教師(国語)</label>
-          <input type="radio" name="role" class="admin_role role" value="2">
-          <label style="font-size:13px">教師(数学)</label>
-          <input type="radio" name="role" class="admin_role role" value="3">
-          <label style="font-size:13px">教師(英語)</label>
-          <input type="radio" name="role" class="other_role role" value="4">
-          <label style="font-size:13px" class="other_role">生徒</label>
+          <div class="d-flex justify-content-between">
+            <input type="radio" name="role" class="admin_role role" value="1" id="reg9">
+            <label style="font-size:13px" for="reg9">教師(国語)</label>
+            <input type="radio" name="role" class="admin_role role" value="2" id="reg10">
+            <label style="font-size:13px" for="reg10">教師(数学)</label>
+            <input type="radio" name="role" class="admin_role role" value="3" id="reg11">
+            <label style="font-size:13px" for="reg11">教師(英語)</label>
+            <input type="radio" name="role" class="other_role role" value="4" id="reg14">
+            <label style="font-size:13px" class="other_role" for="reg14">生徒</label>
+          </div>
         </div>
         <div class="select_teacher d-none">
           <label class="d-block m-0" style="font-size:13px">選択科目</label>
           @foreach($subjects as $subject)
           <div class="">
-            <input type="checkbox" name="subject[]" value="{{ $subject->id }}">
-            <label>{{ $subject->subject }}</label>
+            <input type="checkbox" name="subject[]" value="{{ $subject->id }} " id="reg_{{$subject->id}}">
+            <label for="reg_{{$subject->id}}">{{ $subject->subject }}</label>
           </div>
           @endforeach
         </div>
@@ -194,18 +196,18 @@
           @error('password')
           <div class="text-danger">{{ $message }}</div>
           @enderror
-          <label class="d-block m-0" style="font-size:13px">パスワード</label>
+          <label class="d-block m-0" style="font-size:13px" for="reg12">パスワード</label>
           <div class="border-bottom border-primary">
-            <input type="password" class="border-0 w-100 password" name="password">
+            <input type="password" class="border-0 w-100 password" name="password" id="reg12">
           </div>
         </div>
         <div class="mt-2">
           @error('password_confirmation')
           <div class="text-danger">{{ $message }}</div>
           @enderror
-          <label class="d-block m-0" style="font-size:13px">確認用パスワード</label>
+          <label class="d-block m-0" style="font-size:13px" for="reg13">確認用パスワード</label>
           <div class="border-bottom border-primary">
-            <input type="password" class="border-0 w-100 password_confirmation" name="password_confirmation">
+            <input type="password" class="border-0 w-100 password_confirmation" name="password_confirmation" id="reg13">
           </div>
         </div>
         <div class="mt-3 text-right">

@@ -1,8 +1,8 @@
 <x-sidebar>
 <div class="vh-100 border p-3">
   <span>{{ $user->over_name }}</span><span>{{ $user->under_name }}さんのプロフィール</span>
-  <div class="top_area w-75 m-auto pt-5">
-    <div class="user_status p-3">
+  <div class="top_area w-75 m-auto pt-5 ">
+    <div class="user_status p-3 shadow">
       <p>名前 : <span>{{ $user->over_name }}</span><span class="ml-1">{{ $user->under_name }}</span></p>
       <p>カナ : <span>{{ $user->over_name_kana }}</span><span class="ml-1">{{ $user->under_name_kana }}</span></p>
       <p>性別 : @if($user->sex == 1)<span>男</span>@else<span>女</span>@endif</p>
@@ -25,8 +25,8 @@
           <form action="{{ route('user.edit') }}" method="post" class=" d-flex align-content-center">
             @foreach($subject_lists as $subject_list)
             <div class=" d-flex align-content-center m-2">
-              <label class="m-0 align-content-center" style="line-height: 1.5;">{{ $subject_list->subject }}</label>
-              <input type="checkbox" name="subjects[]" value="{{ $subject_list->id }}">
+              <label class="m-0 align-content-center pointer" style="line-height: 1.5;" for="subject_{{ $subject_list->id }}">{{ $subject_list->subject }}</label>
+              <input class=" pointer" type="checkbox" name="subjects[]" value="{{ $subject_list->id }}" id="subject_{{ $subject_list->id }}">
             </div>
             @endforeach
             <input type="submit" value="登録" class="btn btn-primary">

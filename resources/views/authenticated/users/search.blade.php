@@ -1,73 +1,73 @@
 <x-sidebar>
 <!--<p>ユーザー検索</p>-->
-<div class="search_content w-100 border d-flex">
-  <div class="reserve_users_area" style="background-color: #ECF1F6;">
+<div class="search_content w-100 d-flex">
+  <div class="reserve_users_area" style="background-color: #F5F5F5;">
     @foreach($users as $user)
-    <div class="border one_person shadow-lg m-1 rounded p-3" style="background-color: #fff;">
-      <div class="mb-2">
-        <span>ID : </span><span class="font-weight-bold">{{ $user->id }}</span>
+    <div class="border one_person shadow m-1 rounded" style="background-color: #fff;">
+      <a href="{{ route('user.profile', ['id' => $user->id]) }}" class="user_card rounded p-3">
+        <div class="mb-2">
+          <span>ID : </span><span class="font-weight-bold">{{ $user->id }}</span>
+        </div>
+        <div class="mb-2"><span>名前 : </span>
+            <span style="color: #03AAD2;"  class="font-weight-bold">{{ $user->over_name }}</span>
+            <span style="color: #03AAD2;"  class="font-weight-bold">{{ $user->under_name }}</span>
+        </div>
+        <div class="mb-2">
+          <span>カナ : </span>
+          <span class="font-weight-bold">({{ $user->over_name_kana }}</span>
+          <span class="font-weight-bold">{{ $user->under_name_kana }})</span>
+        </div>
+        <div class="mb-2">
+          @if($user->sex == 1)
+          <span>性別 : </span><span class="font-weight-bold">男</span>
+          @elseif($user->sex == 2)
+          <span>性別 : </span><span class="font-weight-bold">女</span>
+          @else
+          <span>性別 : </span><span class="font-weight-bold">その他</span>
+          @endif
+        </div>
+        <div class="mb-2">
+          <span>生年月日 : </span><span class="font-weight-bold">{{ $user->birth_day }}</span>
+        </div>
+        <div class="mb-2">
+          @if($user->role == 1)
+          <span>権限 : </span><span class="font-weight-bold">教師(国語)</span>
+          @elseif($user->role == 2)
+          <span>権限 : </span><span class="font-weight-bold">教師(数学)</span>
+          @elseif($user->role == 3)
+          <span>権限 : </span><span class="font-weight-bold">講師(英語)</span>
+          @else
+          <span>権限 : </span><span class="font-weight-bold">生徒</span>
+          @endif
+        </div>
+        <div class="mb-2">
+          @if($user->role == 4)
+          <span>選択科目 :</span>
+            @foreach($user->subjects as $subject)
+            <span class="font-weight-bold">{{ $subject->subject }}</span>
+            @endforeach
+          @endif
+        </div>
+      </a>
       </div>
-      <div class="mb-2"><span>名前 : </span>
-        <a style="color: #03AAD2;"  class="font-weight-bold" href="{{ route('user.profile', ['id' => $user->id]) }}">
-          <span>{{ $user->over_name }}</span>
-          <span>{{ $user->under_name }}</span>
-        </a>
-      </div>
-      <div class="mb-2">
-        <span>カナ : </span>
-        <span class="font-weight-bold">({{ $user->over_name_kana }}</span>
-        <span class="font-weight-bold">{{ $user->under_name_kana }})</span>
-      </div>
-      <div class="mb-2">
-        @if($user->sex == 1)
-        <span>性別 : </span><span class="font-weight-bold">男</span>
-        @elseif($user->sex == 2)
-        <span>性別 : </span><span class="font-weight-bold">女</span>
-        @else
-        <span>性別 : </span><span class="font-weight-bold">その他</span>
-        @endif
-      </div>
-      <div class="mb-2">
-        <span>生年月日 : </span><span class="font-weight-bold">{{ $user->birth_day }}</span>
-      </div>
-      <div class="mb-2">
-        @if($user->role == 1)
-        <span>権限 : </span><span class="font-weight-bold">教師(国語)</span>
-        @elseif($user->role == 2)
-        <span>権限 : </span><span class="font-weight-bold">教師(数学)</span>
-        @elseif($user->role == 3)
-        <span>権限 : </span><span class="font-weight-bold">講師(英語)</span>
-        @else
-        <span>権限 : </span><span class="font-weight-bold">生徒</span>
-        @endif
-      </div>
-      <div class="mb-2">
-        @if($user->role == 4)
-        <span>選択科目 :</span>
-          @foreach($user->subjects as $subject)
-          <span class="font-weight-bold">{{ $subject->subject }}</span>
-          @endforeach
-        @endif
-      </div>
-    </div>
     @endforeach
   </div>
-  <div class="search_area w-25 border p-4">
+  <div class="search_area w-25 p-4">
     <div class="">
       <p>検索</p>
       <div>
-        <input type="text" class="free_word rounded w-100 p-3 border-0" name="keyword" placeholder="キーワードを検索" form="userSearchRequest" style="background-color: #E0E5E9;">
+        <input type="text" class="free_word rounded w-100 p-3 border-0 pointer" name="keyword" placeholder="キーワードを検索" form="userSearchRequest" style="background-color: #E0E5E9;">
       </div>
       <div class=" d-flex flex-column mt-3">
         <lavel>カテゴリ</lavel>
-        <select form="userSearchRequest" name="category" class=" col-5 p-2 border-0 rounded" style="background-color: #E0E5E9;">
+        <select form="userSearchRequest" name="category" class=" col-5 p-2 border-0 rounded pointer" style="background-color: #E0E5E9;">
           <option value="name">名前</option>
           <option value="id">社員ID</option>
         </select>
       </div>
       <div class=" d-flex flex-column mt-3">
         <label>並び替え</label>
-        <select name="updown" form="userSearchRequest"  class=" col-5 p-2 border-0 rounded" style="background-color: #E0E5E9;">
+        <select name="updown" form="userSearchRequest"  class=" col-5 p-2 border-0 rounded pointer" style="background-color: #E0E5E9;">
           <option value="ASC">昇順</option>
           <option value="DESC">降順</option>
         </select>
@@ -84,14 +84,14 @@
           <div class=" d-flex flex-column mt-3">
           <label>性別</label>
           <div>
-            <span>男</span><input type="radio" name="sex" value="1" form="userSearchRequest">
-            <span>女</span><input type="radio" name="sex" value="2" form="userSearchRequest">
-            <span>その他</span><input type="radio" name="sex" value="3" form="userSearchRequest">
+            <label class="pointer" for="sea1">男</label><input class="pointer" id="sea1" type="radio" name="sex" value="1" form="userSearchRequest">
+            <label class="pointer" for="sea2">女</label><input class="pointer" id="sea2" type="radio" name="sex" value="2" form="userSearchRequest">
+            <label class="pointer" for="sea3">その他</label><input class="pointer" id="sea3" type="radio" name="sex" value="3" form="userSearchRequest">
           </div>
           </div>
-          <div class=" d-flex flex-column mt-3">
+          <div class=" d-flex flex-column mt-3 pointer">
             <label>権限</label>
-            <select name="role" form="userSearchRequest" class="engineer col-5 p-2 border-0 rounded" style="background-color: #E0E5E9;">
+            <select name="role" form="userSearchRequest" class="engineer col-5 p-2 border-0 rounded pointer" style="background-color: #E0E5E9;">
               <option selected disabled>----</option>
               <option value="1">教師(国語)</option>
               <option value="2">教師(数学)</option>
@@ -103,9 +103,9 @@
             <label>選択科目</label>
             <div class="d-flex flex-row">
               @foreach($subjects as $subject)
-              <div>
-                <label>{{ $subject->subject }}</label>
-                <input form="userSearchRequest" type="checkbox" name="subject[]" value="{{ $subject->id }}">
+              <div class=" mr-2">
+                <label class="pointer" for="subject_{{ $subject->id }}">{{ $subject->subject }}</label>
+                <input class="pointer" form="userSearchRequest" type="checkbox" name="subject[]" value="{{ $subject->id }}" id="subject_{{ $subject->id }}">
               </div>
               @endforeach
             </div>
@@ -113,10 +113,10 @@
         </div>
       </div>
       <div>
-        <input class="btn w-100 text-light" style="background-color: #03AAD2;" type="submit" name="search_btn" value="検索" form="userSearchRequest">
+        <input class="btn w-100 text-light btn-s mb-2" style="background-color: #03AAD2;" type="submit" name="search_btn" value="検索" form="userSearchRequest">
       </div>
       <div>
-        <input class="btn w-100" style="color: #03AAD2;" type="reset" value="リセット" form="userSearchRequest">
+        <input class="btn w-100 btn-s" style="color: #03AAD2;" type="reset" value="リセット" form="userSearchRequest">
       </div>
     </div>
     <form action="{{ route('user.show') }}" method="get" id="userSearchRequest"></form>

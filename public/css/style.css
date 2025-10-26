@@ -8,7 +8,7 @@
 
 /* body */
 .all_content {
-  background: #ECF1F6;
+  background: #F5F5F5;
 }
 
 ul,
@@ -18,10 +18,15 @@ li {
 
 /* サイドバー */
 .sidebar {
+  position: sticky;
+  top: 0;
   width: 200px;
-  height: 100vh;
+  min-height: 100vh;
+  height: 100%;
   background-color: #03AAD2;
   font-weight: bold;
+  overflow-y: scroll;
+  scrollbar-width: none;
 }
 
 .main-container {
@@ -102,7 +107,7 @@ li {
 }
 
 .adjust-table-btn {
-  width: 90%;
+  width: 100%;
 }
 
 /* モーダル */
@@ -276,12 +281,14 @@ li {
   flex-wrap: wrap;
   width: 100%;
   margin: 10px auto;
-  height: 80vh;
+  height: 100vh;
   overflow: scroll;
   overflow-x: hidden;
   padding: 10px;
   background: #FFF;
   border-radius: 5px;
+  scrollbar-width: none;
+
 }
 
 .reserve_users_area span {
@@ -299,9 +306,12 @@ li {
 
 .search_conditions_inner {
   display: none;
-  background: #ECF1F6;
+  background: #F5F5F5;
 }
-
+.search_area {
+  position: sticky;
+  top: 0;
+}
 .subject_edit_btn {
   font-size: 12px;
   color: #0000FF;
@@ -377,4 +387,64 @@ li {
 
 .serve_detail:nth-child(2n+1){
   background-color: #E5F6FA;
+}
+
+.post_link:hover{
+  color: #03AAD2 !important;
+  transition: 0.3s;
+}
+.btn-s{
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.btn-s:hover{
+  opacity: 1;
+  color: #FFF;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.pointer:hover{
+  cursor: pointer;
+  text-decoration: none;
+}
+.user_card{
+  color: black;
+  background-color: #fff;
+  border: #CCCCCC solid 0.5px;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.user_card:hover{
+  text-decoration: none;
+  color: black;
+  background-color: #F5F5F5;
+  border: #494949 0.5px solid;
+  transition: 0.5s;
+
+}
+.cal_exit{
+  background-color: #EEEEEE;
+}
+
+.side_btn{
+  opacity: 0.8;
+  transition: 0.3s ease;
+  padding: 5px 0;
+}
+.side_btn:hover{
+  text-decoration: none;
+  transition: 0.3s ease;
+  opacity: 1;
+  background-color: #027497;
+  transform: translateX(5px);
+}
+.side_active{
+  border-left: 3px solid white;
+  background-color: #027497;
+}
+.side_active:hover{
+  transform: translateX(0px);
 }
