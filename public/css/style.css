@@ -384,7 +384,13 @@ li {
     vertical-align: top;
     border: 1px solid #dee2e6;
 }
+.text-white th{
+  padding: 3px 0;
+}
 
+.serve_detail td{
+  padding: 7px 0;
+}
 .serve_detail:nth-child(2n+1){
   background-color: #E5F6FA;
 }
