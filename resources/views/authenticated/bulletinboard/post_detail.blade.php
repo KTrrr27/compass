@@ -1,15 +1,21 @@
 <x-sidebar>
-<div class="vh-100 d-flex">
-  <div class="w-50 mt-5">
-    <div class="m-3 detail_container">
-      <div class="p-3">
-        <div class="detail_inner_head">
-          <div>
+  <div class="vh-100 d-flex">
+    <div class="w-50 mt-5">
+      <div class="m-3 detail_container rounded">
+        <div class="p-3">
+          <div class="detail_inner_head">
+            <div>
+            @error('post_title')
+            <div class="text-danger">{{$message}}</div>
+            @enderror
+            @foreach($post->subCategory as $subCategory)
+            <p class="def-text sub-text mb-0 p-1 float-left">{{ $subCategory->sub_category}}</p>
+            @endforeach
           </div>
           @if (Auth::user()->id == $post->user_id)
           <div>
-            <span class="edit-modal-open" post_title="{{ $post->post_title }}" post_body="{{ $post->post }}" post_id="{{ $post->id }}">編集</span>
-            <span class="delete-modal-open" post_id="{{ $post->id }}">削除</span>
+            <span class="edit-modal-open btn btn-primary" post_title="{{ $post->post_title }}" post_body="{{ $post->post }}" post_id="{{ $post->id }}">編集</span>
+            <span class="delete-modal-open btn btn-danger" post_id="{{ $post->id }}">削除</span>
           </div>
           @endif
         </div>
@@ -22,9 +28,6 @@
           </p>
           <span class="ml-5">{{ $post->created_at }}</span>
         </div>
-        @error('post_title')
-        <div class="text-danger">{{$message}}</div>
-        @enderror
         <div class="detsail_post_title">{{ $post->post_title }}</div>
         @error('post_body')
         <div class="text-danger">{{$message}}</div>
@@ -48,7 +51,7 @@
     </div>
   </div>
   <div class="w-50 p-3">
-    <div class="comment_container border m-5">
+    <div class="comment_container border m-5 rounded">
       <div class="comment_area p-3">
         @error('comment')
         <div class="text-danger">{{ $message }}</div>
@@ -56,7 +59,9 @@
         <p class="m-0">コメントする</p>
         <textarea class="w-100" name="comment" form="commentRequest"></textarea>
         <input type="hidden" name="post_id" form="commentRequest" value="{{ $post->id }}">
-        <input type="submit" class="btn btn-primary" form="commentRequest" value="投稿">
+        <div class="d-flex justify-content-lg-end">
+          <input type="submit" class="btn btn-primary" form="commentRequest" value="投稿">
+        </div>
         <form action="{{ route('comment.create') }}" method="post" id="commentRequest">{{ csrf_field() }}</form>
       </div>
     </div>
